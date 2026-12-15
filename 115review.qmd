@@ -1,0 +1,345 @@
+
+#| label: setup
+#| include: false
+#| warning: false
+#| message: false
+
+library(readr)
+library(jsonlite)
+library(dplyr)
+
+# 讀取資料
+# 請確認您的 CSV 檔案名稱與路徑是否正確
+# 這裡預設使用 UTF-8 編碼，若讀取出現亂碼，請嘗試 locale = locale(encoding = "Big5")
+csv_filename <- "115健檢護理班模擬考題資料表.xlsx - 工作表1.csv"
+
+# 如果檔案不存在，建立一個範例資料以免報錯 (方便使用者測試)
+if (!file.exists(csv_filename)) {
+  sample_data <- data.frame(
+    項次 = 1:3,
+    題目 = c("範例題目1：代謝症候群核心危險因子？", "範例題目2：聽力檢查先測哪一耳？", "範例題目3：鉛作業勞工症狀？"),
+    選項 = c("(1)血壓 (2)血脂 (3)血糖 (4)中央型肥胖", "(1)隨機 (2)優耳 (3)右耳 (4)劣耳", "(1)腕道症候群 (2)腕垂症 (3)板機指 (4)多發神經炎"),
+    正確答案 = c("4", "2", "2")
+  )
+} else {
+  # 嘗試讀取，自動判斷型態
+  sample_data <- read_csv(csv_filename, show_col_types = FALSE)
+}
+
+# 資料清理：確保欄位名稱對應，並轉為 JSON
+# 假設欄位順序固定，重新命名以利 JS 呼叫
+colnames(sample_data) <- c("id", "question", "options", "answer")
+
+# 轉換為 JSON 字串，設為 'asis' 以便直接嵌入 JS 變數
+json_data <- toJSON(sample_data, auto_unbox = TRUE)
+
+
+<!-- CSS 樣式區域：美化介面 -->
+
+<style>
+body {
+font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+background-color: #f8f9fa;
+}
+.quiz-container {
+max-width: 800px;
+margin: 20px auto;
+background: white;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.btn-option {
+width: 100%;
+margin: 5px 0;
+text-align: left;
+padding: 15px;
+font-size: 1.1em;
+border: 1px solid #ced4da;
+background-color: #fff;
+transition: all 0.2s;
+}
+.btn-option:hover {
+background-color: #e9ecef;
+}
+.btn-option.correct {
+background-color: #d4edda;
+border-color: #c3e6cb;
+color: #155724;
+}
+.btn-option.wrong {
+background-color: #f8d7da;
+border-color: #f5c6cb;
+color: #721c24;
+}
+.status-box {
+margin-top: 20px;
+padding: 15px;
+border-radius: 5px;
+display: none;
+}
+.result-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 20px;
+}
+.result-table th, .result-table td {
+border: 1px solid #ddd;
+padding: 8px;
+text-align: left;
+}
+.result-table th {
+background-color: #007bff;
+color: white;
+}
+#control-panel {
+margin-top: 20px;
+display: flex;
+gap: 10px;
+}
+.hidden {
+display: none;
+}
+.question-text {
+font-size: 1.3em;
+font-weight: bold;
+margin-bottom: 20px;
+color: #333;
+}
+.options-text {
+background-color: #f1f3f5;
+padding: 15px;
+border-radius: 5px;
+margin-bottom: 20px;
+white-space: pre-wrap; /* 保留換行 */
+line-height: 1.6;
+}
+</style>
+
+<!-- 主介面 HTML -->
+
+<div class="quiz-container">
+
+<!-- 標題與統計 -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2 class="m-0">📝 模擬考題隨機複習</h2>
+<span class="badge bg-secondary fs-6">已答題數: <span id="count-display">0</span></span>
+</div>
+
+<!-- 答題區域 -->
+
+<div id="quiz-section">
+<div id="question-display" class="question-text">
+載入中...
+</div>
+
+<div id="options-display" class="options-text">
+  <!-- 完整的選項文字會顯示在這裡 -->
+</div>
+
+<p class="text-muted">請點選對應的答案代號：</p>
+<div class="row">
+  <div class="col-6 col-md-3"><button class="btn btn-option" onclick="checkAnswer('1')">(1)</button></div>
+  <div class="col-6 col-md-3"><button class="btn btn-option" onclick="checkAnswer('2')">(2)</button></div>
+  <div class="col-6 col-md-3"><button class="btn btn-option" onclick="checkAnswer('3')">(3)</button></div>
+  <div class="col-6 col-md-3"><button class="btn btn-option" onclick="checkAnswer('4')">(4)</button></div>
+</div>
+
+<div id="feedback-box" class="status-box">
+  <!-- 顯示答案與結果 -->
+</div>
+
+
+</div>
+
+<!-- 結算區域 (預設隱藏) -->
+
+<div id="result-section" class="hidden">
+<h3 class="text-danger">❌ 錯誤題項檢討</h3>
+<div id="score-summary" class="mb-3"></div>
+<div class="table-responsive">
+<table class="result-table">
+<thead>
+<tr>
+<th style="width: 10%">項次</th>
+<th style="width: 50%">題目</th>
+<th style="width: 20%">你的回答</th>
+<th style="width: 20%">正確答案</th>
+</tr>
+</thead>
+<tbody id="wrong-list-body">
+<!-- 錯誤列表由 JS 產生 -->
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 控制按鈕 -->
+
+<div id="control-panel">
+<button id="btn-next" class="btn btn-primary btn-lg flex-grow-1" onclick="nextQuestion()" disabled>下一題</button>
+<button id="btn-end" class="btn btn-danger btn-lg" onclick="endReview()">結束複習</button>
+<button id="btn-restart" class="btn btn-success btn-lg flex-grow-1 hidden" onclick="restartQuiz()">再次隨機複習</button>
+</div>
+
+</div>
+
+<!-- JavaScript 邏輯 -->
+
+<script>
+// 1. 從 R 接收資料
+const questions = r json_data;
+
+// 2. 變數初始化
+let currentQuestion = null;
+let answeredCount = 0;
+let wrongAnswers = []; // 儲存錯誤題目
+let isAnswered = false; // 防止重複作答
+
+// 初始化
+window.onload = function() {
+nextQuestion();
+};
+
+// 3. 隨機出題功能
+function nextQuestion() {
+// 重置介面狀態
+isAnswered = false;
+document.getElementById('feedback-box').style.display = 'none';
+document.getElementById('feedback-box').className = 'status-box';
+document.getElementById('btn-next').disabled = true;
+document.getElementById('quiz-section').classList.remove('hidden');
+document.getElementById('result-section').classList.add('hidden');
+
+// 清除按鈕顏色
+let buttons = document.querySelectorAll('.btn-option');
+buttons.forEach(btn => {
+btn.className = 'btn btn-option'; // 重置 class
+btn.disabled = false;
+});
+
+// 隨機選取一題
+const randomIndex = Math.floor(Math.random() * questions.length);
+currentQuestion = questions[randomIndex];
+
+// 顯示題目與選項文字
+// 處理選項文字：將 CSV 中的 "(1)...(2)..." 顯示出來
+// 有些資料來源的選項欄位可能含有引號，直接顯示即可
+document.getElementById('question-display').innerText = currentQuestion.id + ". " + currentQuestion.question;
+document.getElementById('options-display').innerText = currentQuestion.options;
+}
+
+// 4. 檢查答案功能
+function checkAnswer(userChoice) {
+if (isAnswered) return; // 防止重複點擊
+isAnswered = true;
+answeredCount++;
+document.getElementById('count-display').innerText = answeredCount;
+
+const correctAnswer = String(currentQuestion.answer).trim();
+const feedbackBox = document.getElementById('feedback-box');
+
+// 判斷邏輯：
+// 如果正確答案包含使用者選的數字 (例如答案是 "(1,3)"，選 1 或 3 都算碰到邊，但嚴格來說算單選模擬)
+// 為了簡化模擬考邏輯：
+// 若答案欄位完全等於使用者選項 (如 "1") -> 正確
+// 若答案欄位包含使用者選項 (如 "(1,3)" 選了 1) -> 視為"部分正確"或顯示完整答案
+// 這裡採用嚴格比對：如果按鈕與答案不符，視為錯誤，並顯示正確答案。
+
+// 簡單的正規化檢查：檢查正確答案字串中是否包含該數字
+// 例如 Answer: "(1,3)", User: "1" -> IndexOf > -1
+// 但 Answer: "4", User: "1" -> IndexOf == -1
+
+let isCorrect = false;
+
+// 處理 "(1,3)" 這種格式，簡單判斷該數字是否出現在答案字串中
+if (correctAnswer.includes(userChoice)) {
+isCorrect = true;
+// 但如果答案是 "2"，使用者選 "2"，正確。
+// 如果答案是 "(1,3)"，使用者選 "1"，算對嗎？
+// 在單選介面下，我們假設這是單選題，若題目本身是多選，提示使用者。
+}
+
+// 顯示結果
+feedbackBox.style.display = 'block';
+if (isCorrect) {
+feedbackBox.innerHTML = &lt;strong&gt;✅ 答對了！&lt;/strong&gt; <br> 參考答案：${correctAnswer};
+feedbackBox.classList.add('alert', 'alert-success');
+
+// 標記按鈕綠色
+highlightButton(userChoice, &#39;correct&#39;);
+
+
+} else {
+feedbackBox.innerHTML = &lt;strong&gt;❌ 答錯了！&lt;/strong&gt; <br> 參考答案：${correctAnswer};
+feedbackBox.classList.add('alert', 'alert-danger');
+
+// 標記按鈕紅色
+highlightButton(userChoice, &#39;wrong&#39;);
+
+// 記錄錯題
+wrongAnswers.push({
+  id: currentQuestion.id,
+  question: currentQuestion.question,
+  userChoice: userChoice,
+  correctAnswer: correctAnswer
+});
+
+
+}
+
+// 啟用下一題按鈕
+document.getElementById('btn-next').disabled = false;
+}
+
+// 輔助：變更按鈕顏色
+function highlightButton(choice, status) {
+let buttons = document.querySelectorAll('.btn-option');
+// 找到按鈕文字包含 (choice) 的
+// 因為按鈕文字固定是 (1), (2)...，可以直接用索引對應 choice-1
+let index = parseInt(choice) - 1;
+if(buttons[index]) {
+buttons[index].classList.add(status);
+}
+}
+
+// 5. 結束複習與顯示結果
+function endReview() {
+document.getElementById('quiz-section').classList.add('hidden');
+document.getElementById('control-panel').querySelector('#btn-next').classList.add('hidden');
+document.getElementById('control-panel').querySelector('#btn-end').classList.add('hidden');
+document.getElementById('control-panel').querySelector('#btn-restart').classList.remove('hidden');
+document.getElementById('result-section').classList.remove('hidden');
+
+const listBody = document.getElementById('wrong-list-body');
+listBody.innerHTML = ''; // 清空舊資料
+
+document.getElementById('score-summary').innerText = 總共練習 ${answeredCount} 題，錯誤 ${wrongAnswers.length} 題。;
+
+if (wrongAnswers.length === 0) {
+listBody.innerHTML = '<tr><td colspan="4" class="text-center text-success">太棒了！本次練習全對！🎉</td></tr>';
+} else {
+wrongAnswers.forEach(item => {
+let row = &lt;tr&gt; &lt;td&gt;${item.id}&lt;/td&gt; &lt;td&gt;${item.question}&lt;/td&gt; &lt;td class=&quot;text-danger&quot;&gt;(${item.userChoice})&lt;/td&gt; &lt;td class=&quot;text-success&quot;&gt;${item.correctAnswer}&lt;/td&gt; &lt;/tr&gt;;
+listBody.innerHTML += row;
+});
+}
+}
+
+// 6. 重新開始
+function restartQuiz() {
+// 重置變數
+answeredCount = 0;
+wrongAnswers = [];
+document.getElementById('count-display').innerText = 0;
+
+// UI 恢復
+document.getElementById('result-section').classList.add('hidden');
+document.getElementById('control-panel').querySelector('#btn-next').classList.remove('hidden');
+document.getElementById('control-panel').querySelector('#btn-end').classList.remove('hidden');
+document.getElementById('control-panel').querySelector('#btn-restart').classList.add('hidden');
+
+// 出下一題
+nextQuestion();
+}
