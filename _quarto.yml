@@ -8,7 +8,7 @@
 # ============================================================================
 project:
   type: website
-  output-dir: _site
+  output-dir: docs
   # 僅輸出新網站頁面，避免將舊版 115review.qmd 等歷史檔案一起渲染。
   render:
     - index.qmd

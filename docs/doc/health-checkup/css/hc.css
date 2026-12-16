@@ -1,0 +1,48 @@
+/* ============================================================================
+ * hc.css — 健檢醫護班模擬考試頁面專用樣式
+ * ----------------------------------------------------------------------------
+ * 測驗引擎本體樣式位於 assets/css/exam-engine.css；本檔只處理健檢頁面的
+ * 內容容器與提示，避免與職病頁面的樣式互相影響。
+ * ========================================================================== */
+
+.hc-section {
+  background:
+    radial-gradient(700px 380px at 95% 0%, rgba(245, 158, 11, 0.07), transparent 60%),
+    transparent;
+}
+
+.hc-quiz-note {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb, #fffdf5);
+  color: #713f12;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.hc-quiz-note strong {
+  color: #92400e;
+}
+
+/* 測驗引擎外框：桌機維持寬版，手機縮小留白 */
+.hc-quiz-shell {
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--site-line, #dbe7ec);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 50px rgba(7, 29, 43, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+  .hc-quiz-shell {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .hc-quiz-note {
+    font-size: 0.85rem;
+  }
+}

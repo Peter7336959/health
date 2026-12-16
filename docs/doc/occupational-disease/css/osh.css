@@ -1,0 +1,1041 @@
+/* ============================================================================
+ * osh.css — 職病學習與測驗專用樣式
+ * ----------------------------------------------------------------------------
+ * 服務頁面：cases.qmd（案例庫）、guidelines.qmd（指引速查）、quiz.qmd（測驗頁外框）
+ * 樣式皆以 .osh- 為前綴，與 Quarto / Bootstrap、測驗引擎 .exam- 及共用 .site- 區隔。
+ * ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+ * 1. 共用版面與工具列
+ * -------------------------------------------------------------------------- */
+.osh-section {
+  background:
+    radial-gradient(700px 380px at 4% 0%, rgba(20, 184, 166, 0.07), transparent 60%),
+    transparent;
+}
+
+.osh-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.osh-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(240, 250, 252, 0.9));
+  box-shadow: var(--site-shadow-sm);
+}
+
+.osh-stat span {
+  color: var(--site-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.osh-stat strong {
+  color: var(--site-navy-900);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.osh-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) repeat(2, minmax(130px, 0.7fr)) minmax(150px, 0.8fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid var(--site-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--site-shadow-sm);
+  backdrop-filter: blur(8px);
+}
+
+.osh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.osh-field > span {
+  color: var(--site-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.osh-field input,
+.osh-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--site-line);
+  border-radius: 12px;
+  background-color: var(--site-surface-soft);
+  color: var(--site-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.osh-field input::placeholder {
+  color: #8ba1ad;
+}
+
+.osh-field input:hover,
+.osh-field select:hover {
+  border-color: var(--site-line-strong);
+}
+
+.osh-field input:focus,
+.osh-field select:focus {
+  outline: none;
+  border-color: var(--site-teal-500);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+}
+
+.osh-field--search input {
+  padding-left: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23617887' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16.5 16.5 4 4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  background-size: 17px 17px;
+}
+
+.osh-result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 18px 2px 14px;
+}
+
+.osh-result-bar p {
+  margin: 0;
+}
+
+#case-visible-count,
+#guideline-visible-count {
+  color: var(--site-navy-900);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.osh-result-hint {
+  color: var(--site-muted);
+  font-size: 0.8rem;
+}
+
+/* 按鈕：案例重設、指引展開／收合、modal 連結共用 */
+.osh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease,
+    border-color 0.16s ease, color 0.16s ease;
+}
+
+.osh-btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.osh-btn--primary {
+  color: #fff !important;
+  background: var(--site-gradient);
+  box-shadow: 0 8px 20px rgba(11, 79, 108, 0.24);
+}
+
+.osh-btn--primary:hover {
+  box-shadow: 0 12px 26px rgba(11, 79, 108, 0.32);
+}
+
+.osh-btn--ghost {
+  color: var(--site-navy-800) !important;
+  background: #fff;
+  border-color: var(--site-line-strong);
+}
+
+.osh-btn--ghost:hover {
+  background: var(--site-surface-tint);
+  border-color: var(--site-teal-500);
+}
+
+.osh-btn--sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. 案例卡片
+ * -------------------------------------------------------------------------- */
+.osh-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.osh-case-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--site-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--site-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.osh-case-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.75), rgba(18, 96, 127, 0.75));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.osh-case-card:hover,
+.osh-case-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(13, 148, 136, 0.38);
+  box-shadow: var(--site-shadow-md);
+}
+
+.osh-case-card:hover::before,
+.osh-case-card:focus-visible::before {
+  opacity: 1;
+}
+
+.osh-case-card:focus-visible {
+  outline: 3px solid rgba(13, 148, 136, 0.55);
+  outline-offset: 3px;
+}
+
+.osh-case-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.osh-case-card__title {
+  margin: 2px 0 0;
+  color: var(--site-navy-900);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.osh-case-card__occupation {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.osh-case-card__summary {
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.osh-case-card__guideline {
+  margin: auto 0 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--site-surface-tint);
+  color: var(--site-navy-700);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.osh-case-card__guideline strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--site-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.osh-case-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--site-teal-600);
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.osh-case-card__more span {
+  transition: transform 0.18s ease;
+}
+
+.osh-case-card:hover .osh-case-card__more span {
+  transform: translateX(3px);
+}
+
+/* 標籤 */
+.osh-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.osh-badge--year {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.osh-badge--hazard {
+  background: var(--site-teal-100);
+  color: #115e59;
+}
+
+.osh-badge--success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.osh-badge--danger {
+  background: var(--site-rose-100);
+  color: #9f1239;
+}
+
+.osh-badge--soft {
+  background: var(--site-surface-tint);
+  color: var(--site-navy-700);
+  border-color: var(--site-line);
+}
+
+/* 載入 / 空狀態 */
+.osh-loading,
+.osh-empty {
+  margin: 0;
+  padding: 34px 20px;
+  border: 1px dashed var(--site-line-strong);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--site-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.osh-empty {
+  display: grid;
+  gap: 6px;
+}
+
+.osh-empty strong {
+  color: var(--site-navy-800);
+  font-size: 1rem;
+}
+
+.osh-empty p {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. 案例詳情 dialog
+ * -------------------------------------------------------------------------- */
+body.osh-no-scroll {
+  overflow: hidden;
+}
+
+.osh-dialog {
+  width: min(100vw - 36px, 960px);
+  max-width: 960px;
+  max-height: calc(100dvh - 44px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--site-ink);
+  box-shadow: 0 34px 90px rgba(3, 18, 28, 0.38);
+  overflow: hidden;
+}
+
+.osh-dialog::backdrop {
+  background: rgba(4, 20, 31, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.osh-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 44px);
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.osh-dialog__head {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 26px 28px 22px;
+  color: #fff;
+  background:
+    radial-gradient(500px 240px at 92% 0%, rgba(45, 212, 191, 0.3), transparent 65%),
+    linear-gradient(135deg, #071d2b 0%, #0b4159 58%, #0b6571 100%);
+}
+
+.osh-dialog__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-right: 48px;
+}
+
+.osh-dialog__head .osh-badge {
+  background: rgba(255, 255, 255, 0.13);
+  color: #e0f2fe;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.osh-dialog__head .osh-badge--success {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: transparent;
+}
+
+.osh-dialog__head .osh-badge--danger {
+  background: var(--site-rose-100);
+  color: #9f1239;
+  border-color: transparent;
+}
+
+.osh-dialog__head h2 {
+  margin: 12px 0 8px;
+  padding-right: 34px;
+  color: #fff;
+  font-size: clamp(1.25rem, 2.2vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+
+.osh-dialog__occupation {
+  margin: 0;
+  color: rgba(224, 242, 254, 0.78);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.osh-dialog__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.osh-dialog__close:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: rotate(90deg);
+}
+
+.osh-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 28px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.osh-dialog-section {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--site-line);
+}
+
+.osh-dialog-section:last-child {
+  border-bottom: 0;
+}
+
+.osh-dialog-section > h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: var(--site-navy-900);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.osh-dialog-section > h3::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #22d3ee, #0d9488);
+}
+
+.osh-dialog__summary {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background: var(--site-surface-soft);
+  color: var(--site-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.osh-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.osh-principle {
+  padding: 14px;
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background: #fbfdfe;
+}
+
+.osh-principle__num {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--site-teal-100);
+  color: #115e59;
+  font-family: var(--site-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.osh-principle h4 {
+  margin: 0 0 5px;
+  color: var(--site-navy-900);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.osh-principle p {
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.78;
+}
+
+.osh-expert {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.osh-expert__block {
+  padding: 15px 16px;
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.osh-expert__block--advice {
+  grid-column: 1 / -1;
+  border-color: #99f6e4;
+  background: linear-gradient(135deg, rgba(204, 251, 241, 0.55), rgba(240, 253, 250, 0.9));
+}
+
+.osh-expert__block h4 {
+  margin: 0 0 7px;
+  color: var(--site-teal-600);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.osh-expert__block p {
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.8;
+}
+
+.osh-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--site-ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.osh-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.osh-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--site-teal-500);
+}
+
+.osh-guideline-title {
+  margin: 0 0 14px;
+  color: var(--site-navy-800);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.osh-guideline-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.osh-guideline-detail h4 {
+  margin: 0 0 6px;
+  color: var(--site-teal-600);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.osh-guideline-detail p {
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.78;
+}
+
+.osh-dialog__foot {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px 28px;
+  border-top: 1px solid var(--site-line);
+  background: #fff;
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. 指引速查
+ * -------------------------------------------------------------------------- */
+.osh-guide-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid var(--site-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--site-shadow-sm);
+  backdrop-filter: blur(8px);
+}
+
+.osh-chips {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.osh-chip {
+  padding: 7px 12px;
+  border: 1px solid var(--site-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--site-ink-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.osh-chip:hover {
+  border-color: var(--site-teal-500);
+  background: var(--site-surface-tint);
+  color: var(--site-navy-800);
+}
+
+.osh-chip.is-active {
+  border-color: transparent;
+  background: var(--site-gradient);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(11, 79, 108, 0.22);
+}
+
+.osh-guideline-list {
+  display: grid;
+  gap: 12px;
+}
+
+.osh-guideline {
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--site-shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.osh-guideline[open] {
+  border-color: rgba(13, 148, 136, 0.45);
+  box-shadow: var(--site-shadow-md);
+}
+
+.osh-guideline__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.osh-guideline__summary::-webkit-details-marker {
+  display: none;
+}
+
+.osh-guideline__summary:hover {
+  background: #f8fcfd;
+}
+
+.osh-guideline__summary:focus-visible {
+  outline: 3px solid rgba(13, 148, 136, 0.55);
+  outline-offset: -3px;
+}
+
+.osh-guideline__summary-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.osh-guideline__title {
+  flex: 1 1 300px;
+  color: var(--site-navy-900);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.osh-guideline__chevron {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--site-surface-tint);
+  color: var(--site-navy-700);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.osh-guideline[open] .osh-guideline__chevron {
+  transform: rotate(180deg);
+  background: var(--site-teal-100);
+  color: #115e59;
+}
+
+.osh-guideline__body {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--site-line);
+}
+
+.osh-guideline__meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 18px;
+}
+
+.osh-guideline__criteria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--site-line);
+}
+
+.osh-guideline__field h4 {
+  margin: 0 0 6px;
+  color: var(--site-teal-600);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.osh-guideline__field p {
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.78;
+}
+
+.osh-guideline__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. 測驗頁外框（引擎樣式在 assets/css/exam-engine.css）
+ * -------------------------------------------------------------------------- */
+.osh-quiz-note {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb, #fffdf5);
+  color: #713f12;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.osh-quiz-note strong {
+  color: #92400e;
+}
+
+.osh-quiz-shell {
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--site-line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 50px rgba(7, 29, 43, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. 響應式
+ * -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .osh-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .osh-field--search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .osh-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 20px;
+  }
+
+  .osh-dialog__panel {
+    max-height: calc(100dvh - 20px);
+    border-radius: 20px;
+  }
+
+  .osh-dialog__head {
+    padding: 22px 20px 18px;
+  }
+
+  .osh-dialog__body {
+    padding: 2px 20px 4px;
+  }
+
+  .osh-dialog__foot {
+    padding: 13px 20px;
+  }
+
+  .osh-expert,
+  .osh-guideline-detail,
+  .osh-guideline__meta-grid,
+  .osh-guideline__criteria {
+    grid-template-columns: 1fr;
+  }
+
+  .osh-expert__block--advice {
+    grid-column: auto;
+  }
+
+  .osh-guide-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .osh-guide-toolbar #btn-toggle-all {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .osh-chips {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .osh-stat-strip {
+    gap: 8px;
+  }
+
+  .osh-stat {
+    padding: 12px;
+  }
+
+  .osh-stat span {
+    font-size: 0.7rem;
+  }
+
+  .osh-toolbar {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .osh-field--search {
+    grid-column: auto;
+  }
+
+  .osh-case-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .osh-case-card {
+    padding: 17px;
+  }
+
+  .osh-dialog {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 16px;
+  }
+
+  .osh-dialog__panel {
+    max-height: calc(100dvh - 12px);
+    border-radius: 16px;
+  }
+
+  .osh-dialog__head {
+    padding: 20px 16px 16px;
+  }
+
+  .osh-dialog__head h2 {
+    padding-right: 0;
+    font-size: 1.17rem;
+  }
+
+  .osh-dialog__close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .osh-dialog__badges {
+    padding-right: 40px;
+  }
+
+  .osh-dialog__body {
+    padding: 2px 16px 4px;
+  }
+
+  .osh-dialog-section {
+    padding: 18px 0;
+  }
+
+  .osh-dialog__foot {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .osh-dialog__foot .osh-btn {
+    flex: 1 1 100%;
+  }
+
+  .osh-guideline__summary {
+    padding: 15px;
+  }
+
+  .osh-guideline__body {
+    padding: 0 15px 16px;
+  }
+
+  .osh-guideline__title {
+    flex-basis: 100%;
+  }
+
+  .osh-quiz-shell {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .osh-quiz-note {
+    font-size: 0.85rem;
+  }
+}
