@@ -11,7 +11,7 @@ description: "整合職業病鑑定案例、認定參考指引、職安衛法規
       <div class="site-hero__grid">
         <div class="site-hero__copy">
           <span class="site-hero__badge">OCCUPATIONAL HEALTH · LEARNING &amp; ASSESSMENT</span>
-          <h1>職業病鑑定、案例與<span class="site-nowrap">健檢實務 🍀 V1.0</span></h1>
+          <h1>職業病鑑定案例與<span class="site-nowrap">健檢實務 🍀 V1.0</span></h1>
           <p class="site-lead">
             適合健檢醫護、職業衛生護理、職安衛人員與參訓學員使用。從官方鑑定案例理解職業病綜合判定五大原則，搭配使用認定參考指引，佐以模擬試題驗證學習成果，題庫與答錯題目都只保存在你的瀏覽器中。
             <br> prepared by 何明信 2026/12/15
