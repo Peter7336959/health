@@ -1,0 +1,210 @@
+---
+title: "案例學習庫"
+pagetitle: "案例學習庫｜職病學習與測驗"
+description: "收錄 2020–2025 年職業病鑑定案例，可依年度、危害類別、認定結果與關鍵字篩選，查看五大原則與專家評論。"
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="stylesheet" href="css/osh.css">
+    include-after-body:
+      - text: |
+          <script src="js/data-cases.js"></script>
+          <script src="js/data-guidelines.js"></script>
+          <script src="js/osh-app.js"></script>
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--compact">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">CASE LIBRARY · 25 CASES</span>
+          <h1>案例學習庫</h1>
+          <p class="site-lead">
+            每則案例都整理成摘要式的職業病認定推理。對照認定五大原則與提出專家評論建議，協助練習把暴露史、臨床證據與時序性串接起來。
+          </p>
+          <div class="site-hero__quick" aria-label="相關學習功能">
+            <a href="guidelines.html">認定指引速查</a>
+            <a href="quiz.html">模擬測驗</a>
+          </div>
+        </div>
+        <div class="site-hero-card" aria-label="案例內容說明">
+          <h2>點開案例可以學到什麼？</h2>
+          <ul class="site-hero-card__list">
+            <li>案例摘要、職業別與年資、危害類別與認定結果。</li>
+            <li>職業病診斷五大原則：疾病、暴露、時序、文獻、其他因子。</li>
+            <li>職業醫學與職業衛生兩種觀點的專家評論。</li>
+            <li>對應的認定參考指引摘要與官網連結。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section osh-section">
+    <div class="site-wrap">
+      <div class="osh-stat-strip" aria-label="案例庫統計">
+        <div class="osh-stat">
+          <span>收錄案例</span>
+          <strong data-osh-case-stat="total">25</strong>
+        </div>
+        <div class="osh-stat">
+          <span>對應認定指引</span>
+          <strong data-osh-case-stat="guidelines">12</strong>
+        </div>
+        <div class="osh-stat">
+          <span>目前顯示</span>
+          <strong data-osh-case-stat="visible">25</strong>
+        </div>
+      </div>
+
+      <div class="osh-toolbar" role="search" aria-label="案例篩選工具">
+        <label class="osh-field osh-field--search">
+          <span>關鍵字搜尋</span>
+          <input id="case-search" type="search" placeholder="例如：矽肺、噪音、腕隧道、職業別…" autocomplete="off">
+        </label>
+        <label class="osh-field">
+          <span>危害類別</span>
+          <select id="filter-hazard">
+            <option value="ALL">全部危害</option>
+          </select>
+        </label>
+        <label class="osh-field">
+          <span>認定結果</span>
+          <select id="filter-outcome">
+            <option value="ALL">全部結果</option>
+            <option value="成立">認定成立</option>
+            <option value="不成立">認定不成立</option>
+          </select>
+        </label>
+        <label class="osh-field">
+          <span>年度排序</span>
+          <select id="sort-year">
+            <option value="desc">最新年度優先</option>
+            <option value="asc">最早年度優先</option>
+          </select>
+        </label>
+        <button type="button" id="btn-reset-filters" class="osh-btn osh-btn--ghost" hidden>重設篩選</button>
+      </div>
+
+      <div class="osh-result-bar">
+        <p id="case-visible-count" aria-live="polite">顯示 25 則案例</p>
+        <p class="osh-result-hint">點選卡片查看完整五大原則與專家評論</p>
+      </div>
+
+      <div id="cases-grid" class="osh-case-grid">
+        <p class="osh-loading">案例資料載入中…</p>
+      </div>
+
+      <div id="case-empty" class="osh-empty" hidden>
+        <strong>找不到符合條件的案例</strong>
+        <p>請嘗試調整關鍵字，或重設篩選條件後再搜尋。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 案例詳情：使用原生 <dialog> 取得焦點管理與 Esc 關閉能力 -->
+<dialog id="osh-case-modal" class="osh-dialog" aria-labelledby="osh-modal-title">
+  <div class="osh-dialog__panel">
+    <header class="osh-dialog__head">
+      <div class="osh-dialog__badges">
+        <span id="osh-modal-year" class="osh-badge"></span>
+        <span id="osh-modal-hazard" class="osh-badge osh-badge--soft"></span>
+        <span id="osh-modal-outcome" class="osh-badge"></span>
+      </div>
+      <button type="button" id="osh-modal-close" class="osh-dialog__close" aria-label="關閉案例詳情">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 id="osh-modal-title"></h2>
+      <p id="osh-modal-occupation" class="osh-dialog__occupation"></p>
+    </header>
+
+    <div class="osh-dialog__body">
+      <section class="osh-dialog-section" aria-labelledby="osh-summary-heading">
+        <h3 id="osh-summary-heading">案例摘要</h3>
+        <p id="osh-modal-summary" class="osh-dialog__summary"></p>
+      </section>
+
+      <section class="osh-dialog-section" aria-labelledby="osh-principles-heading">
+        <h3 id="osh-principles-heading">職業病診斷五大原則</h3>
+        <div class="osh-principles">
+          <article class="osh-principle">
+            <span class="osh-principle__num">01</span>
+            <h4>疾病證據</h4>
+            <p id="osh-modal-disease"></p>
+          </article>
+          <article class="osh-principle">
+            <span class="osh-principle__num">02</span>
+            <h4>暴露證據</h4>
+            <p id="osh-modal-exposure"></p>
+          </article>
+          <article class="osh-principle">
+            <span class="osh-principle__num">03</span>
+            <h4>時序性</h4>
+            <p id="osh-modal-temporality"></p>
+          </article>
+          <article class="osh-principle">
+            <span class="osh-principle__num">04</span>
+            <h4>文獻一致性</h4>
+            <p id="osh-modal-literature"></p>
+          </article>
+          <article class="osh-principle">
+            <span class="osh-principle__num">05</span>
+            <h4>其他致病因子</h4>
+            <p id="osh-modal-other"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="osh-dialog-section" aria-labelledby="osh-expert-heading">
+        <h3 id="osh-expert-heading">專家評論</h3>
+        <div class="osh-expert">
+          <div class="osh-expert__block">
+            <h4>鑑定理由</h4>
+            <p id="osh-modal-verdict"></p>
+          </div>
+          <div class="osh-expert__block">
+            <h4>關鍵爭點</h4>
+            <ul id="osh-modal-points" class="osh-list"></ul>
+          </div>
+          <div class="osh-expert__block osh-expert__block--advice">
+            <h4>實務建議</h4>
+            <p id="osh-modal-advice"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="osh-dialog-section osh-dialog-section--guideline" aria-labelledby="osh-guideline-heading">
+        <h3 id="osh-guideline-heading">對應認定參考指引</h3>
+        <p id="osh-modal-guideline-title" class="osh-guideline-title"></p>
+        <div class="osh-guideline-detail">
+          <div>
+            <h4>主要危害目標器官</h4>
+            <p id="osh-modal-g-organs"></p>
+          </div>
+          <div>
+            <h4>常見行業與暴露來源</h4>
+            <p id="osh-modal-g-exposures"></p>
+          </div>
+          <div>
+            <h4>主要判定基準</h4>
+            <ul id="osh-modal-g-major" class="osh-list"></ul>
+          </div>
+          <div>
+            <h4>次要／輔助判定基準</h4>
+            <ul id="osh-modal-g-minor" class="osh-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="osh-dialog__foot">
+      <a id="osh-modal-guideline-link" class="osh-btn osh-btn--primary" href="#" target="_blank" rel="noopener noreferrer">開啟職安署參考指引</a>
+      <a id="osh-modal-case-link" class="osh-btn osh-btn--ghost" href="#" target="_blank" rel="noopener noreferrer">下載年度案例彙編</a>
+    </footer>
+  </div>
+</dialog>
+```

@@ -1,0 +1,55 @@
+---
+title: "模擬測驗"
+pagetitle: "模擬測驗｜職病學習與測驗"
+description: "職業病認定指引精選、職業醫學與職業病認定 A/B、職業衛生法規共 315 題，支援測驗、練習、題庫瀏覽與錯題本。"
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="stylesheet" href="../assets/css/exam-engine.css">
+          <link rel="stylesheet" href="css/osh.css">
+    include-after-body:
+      - text: |
+          <script src="js/osh-banks.js"></script>
+          <script src="../assets/js/exam-engine.js"></script>
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--compact">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">SIMULATION EXAM · 4 BANKS · 315 QUESTIONS</span>
+          <h1>職病模擬測驗</h1>
+          <p class="site-lead">
+            選擇題庫後可設定測驗或練習模式、題數與出題順序。作答紀錄、最佳成績與錯題本會保存在本機瀏覽器，方便你分次複習。
+          </p>
+          <div class="site-hero__quick" aria-label="相關學習功能">
+            <a href="cases.html">回到案例庫</a>
+            <a href="guidelines.html">先查認定指引</a>
+          </div>
+        </div>
+        <div class="site-hero-card" aria-label="測驗功能說明">
+          <h2>作答前請留意</h2>
+          <ul class="site-hero-card__list">
+            <li>測驗模式：全部作答後一次交卷，交卷後才顯示答案。</li>
+            <li>練習模式：每題按「確認答案」立即看到對錯與解析。</li>
+            <li>答錯的題目會自動加入錯題本，答對後自動移出。</li>
+            <li>作答紀錄只存在目前瀏覽器，更換裝置不會同步。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section osh-section">
+    <div class="site-wrap">
+      <div class="osh-quiz-note">
+        <strong>小提示：</strong>首次使用建議先選「職業病認定指引精選」做 10 題，再依錯題回頭閱讀案例與指引。
+      </div>
+      <div class="osh-quiz-shell" data-exam-engine></div>
+    </div>
+  </section>
+</div>
+```

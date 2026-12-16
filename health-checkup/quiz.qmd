@@ -1,0 +1,55 @@
+---
+title: "模擬測驗"
+pagetitle: "模擬測驗｜健檢醫護班模擬考試"
+description: "115 健檢護理班模擬考題與勞工健康服務、健康檢查法規模擬試題，共 180 題，支援測驗、練習、題庫瀏覽與錯題本。"
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="stylesheet" href="../assets/css/exam-engine.css">
+          <link rel="stylesheet" href="css/hc.css">
+    include-after-body:
+      - text: |
+          <script src="js/hc-banks.js"></script>
+          <script src="../assets/js/exam-engine.js"></script>
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--compact">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">HEALTH CHECKUP EXAM · 2 BANKS · 180 QUESTIONS</span>
+          <h1>健檢醫護班模擬測驗</h1>
+          <p class="site-lead">
+            選擇「115 健檢護理班模擬考題」或「勞工健康服務與健康檢查法規」，設定測驗或練習模式、題數與順序，開始考前複習。
+          </p>
+          <div class="site-hero__quick" aria-label="相關學習功能">
+            <a href="index.html">考試總覽</a>
+            <a href="../occupational-disease/quiz.html">職病模擬測驗</a>
+          </div>
+        </div>
+        <div class="site-hero-card" aria-label="作答方式說明">
+          <h2>作答前請留意</h2>
+          <ul class="site-hero-card__list">
+            <li>115 健檢護理班題庫有 5 題多選題，請選出所有正確選項。</li>
+            <li>測驗模式交卷後才顯示答案；練習模式每題立即回饋。</li>
+            <li>答錯會自動加入錯題本，答對後自動移出。</li>
+            <li>作答紀錄與錯題只保存在目前瀏覽器。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section hc-section">
+    <div class="site-wrap">
+      <div class="hc-quiz-note">
+        <strong>小提示：</strong>第一次練習可先選「115 健檢護理班模擬考題」的 10 題小測驗，熟悉作答介面後再挑戰完整題庫。
+      </div>
+      <div class="hc-quiz-shell" data-exam-engine></div>
+    </div>
+  </section>
+</div>
+```

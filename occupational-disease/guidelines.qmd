@@ -1,0 +1,72 @@
+---
+title: "認定指引速查"
+pagetitle: "認定指引速查｜職病學習與測驗"
+description: "收錄 12 項職業病認定參考指引，可依五大危害類別與關鍵字篩選，展開查看主要與次要判定基準。"
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="stylesheet" href="css/osh.css">
+    include-after-body:
+      - text: |
+          <script src="js/data-guidelines.js"></script>
+          <script src="js/osh-app.js"></script>
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--compact">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">REFERENCE GUIDELINES · 12 ITEMS</span>
+          <h1>認定指引速查</h1>
+          <p class="site-lead">
+            以五大危害類別與關鍵字快速找到對應指引，展開後可查看主要危害器官、常見行業與暴露來源、主要判定基準及次要輔助基準。
+          </p>
+          <div class="site-hero__quick" aria-label="相關學習功能">
+            <a href="cases.html">案例學習庫</a>
+            <a href="quiz.html?bank=osh-guide">指引精選測驗</a>
+          </div>
+        </div>
+        <div class="site-hero-card" aria-label="指引欄位說明">
+          <h2>每項指引包含</h2>
+          <ul class="site-hero-card__list">
+            <li>指引正式名稱與修訂版次。</li>
+            <li>主要危害目標器官／系統。</li>
+            <li>常見行業別與職業暴露來源。</li>
+            <li>主要判定基準與次要／輔助判定基準。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section osh-section">
+    <div class="site-wrap">
+      <div class="osh-guide-toolbar">
+        <label class="osh-field osh-field--search">
+          <span>關鍵字搜尋</span>
+          <input id="guideline-search" type="search" placeholder="例如：噪音、二氧化矽、腕隧道、社會心理…" autocomplete="off">
+        </label>
+        <div class="osh-chips" id="guideline-chips" role="group" aria-label="依危害類別篩選"></div>
+        <button type="button" id="btn-toggle-all" class="osh-btn osh-btn--ghost">展開全部</button>
+      </div>
+
+      <div class="osh-result-bar">
+        <p id="guideline-visible-count" aria-live="polite">顯示 12 項指引</p>
+        <p class="osh-result-hint">點選標題展開或收合判定基準</p>
+      </div>
+
+      <div id="guidelines-list" class="osh-guideline-list">
+        <p class="osh-loading">指引資料載入中…</p>
+      </div>
+
+      <div id="guideline-empty" class="osh-empty" hidden>
+        <strong>找不到符合條件的指引</strong>
+        <p>請嘗試其他關鍵字或切換危害類別。</p>
+      </div>
+    </div>
+  </section>
+</div>
+```

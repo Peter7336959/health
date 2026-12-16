@@ -1,0 +1,192 @@
+---
+title: "職業病認知學習與測驗"
+pagetitle: "職病學習與測驗｜職安健檢學習網"
+description: "整合職業病鑑定案例、認定參考指引與 315 題模擬試題，支援案例閱讀、指引速查、測驗練習與錯題複習。"
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--compact">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">OCCUPATIONAL DISEASE · CASES &amp; GUIDELINES</span>
+          <h1>職病學習與測驗</h1>
+          <p class="site-lead">
+            從真實鑑定案例理解職業病認定的推理過程，再對照認定參考指引，最後用模擬測驗檢驗自己是否真的掌握。
+          </p>
+          <div class="site-hero__quick" aria-label="快速前往">
+            <a href="cases.html">案例學習庫（25）</a>
+            <a href="guidelines.html">認定指引速查（12）</a>
+            <a href="quiz.html">模擬測驗（315 題）</a>
+          </div>
+        </div>
+
+        <div class="site-hero-card" aria-label="職病學習內容">
+          <h2>這個功能包含什麼？</h2>
+          <ul class="site-hero-card__list">
+            <li>25 則 2020–2025 年職業病鑑定案例，含五大原則與專家評論。</li>
+            <li>12 項認定參考指引，可依危害類別與關鍵字快速查詢。</li>
+            <li>4 個題庫、315 題，支援測驗與練習模式、錯題本。</li>
+            <li>作答紀錄與錯題保存在本機瀏覽器，目前無須註冊。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">LEARNING MODULES</p>
+          <h2>三種學習需求</h2>
+          <p>可以從案例開始建立情境感覺，也可以直接用指引查核條文重點，或進入模擬測驗找出還不熟悉的概念。</p>
+        </div>
+      </div>
+
+      <div class="site-module-grid">
+        <a class="site-module-card" href="cases.html">
+          <span class="site-module-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h9a3 3 0 0 1 3 3V20H7a3 3 0 0 1-3-3z"/><path d="M16 8.5h4V17a3 3 0 0 1-3 3h-1"/><path d="M8 9h4M8 13h4"/></svg>
+          </span>
+          <h3>案例學習庫</h3>
+          <p>閱讀鑑定案例摘要，點開查看疾病證據、暴露證據、時序性、文獻一致性與其他致病因子，並對照專家評論。</p>
+          <div class="site-module-card__meta">
+            <span class="site-pill">25 則案例</span>
+            <span class="site-pill site-pill--teal">可搜尋 / 篩選</span>
+          </div>
+        </a>
+
+        <a class="site-module-card" href="guidelines.html">
+          <span class="site-module-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6M9 11h4"/></svg>
+          </span>
+          <h3>認定指引速查</h3>
+          <p>依五大危害類別與關鍵字篩選，展開查看主要危害器官、常見行業、暴露來源、主要與次要判定基準。</p>
+          <div class="site-module-card__meta">
+            <span class="site-pill">12 項指引</span>
+            <span class="site-pill site-pill--teal">關鍵字查詢</span>
+          </div>
+        </a>
+
+        <a class="site-module-card" href="quiz.html">
+          <span class="site-module-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"/><path d="M9.5 9.5 11 11l3-3"/></svg>
+          </span>
+          <h3>模擬測驗</h3>
+          <p>選擇題庫、模式、題數與出題順序，交卷後逐題檢討；答錯題目自動進入錯題本，答對後自動移出。</p>
+          <div class="site-module-card__meta">
+            <span class="site-pill">315 題</span>
+            <span class="site-pill site-pill--teal">4 個題庫</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section site-section--soft">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">QUESTION BANKS</p>
+          <h2>模擬題庫一覽</h2>
+          <p>依學習主題整理為 4 個題庫；可從下面各題庫直接開啟對應測驗。</p>
+        </div>
+      </div>
+
+      <div class="site-bank-grid">
+        <article class="site-bank-card">
+          <div class="site-bank-card__head">
+            <h3>職業病認定指引精選</h3>
+            <span class="site-pill site-pill--teal">35 題</span>
+          </div>
+          <p>以職安署職業病認定參考指引為核心的精選測驗，涵蓋五大危害類別，並附指引對應與解析。</p>
+          <div class="site-bank-card__meta">
+            <span class="site-pill">單選題</span>
+            <span class="site-pill">五大類危害</span>
+          </div>
+          <div class="site-bank-card__actions">
+            <a class="site-btn site-btn--primary" href="quiz.html?bank=osh-guide">開始測驗</a>
+            <a class="site-btn site-btn--ghost" href="guidelines.html">查認定指引</a>
+          </div>
+        </article>
+
+        <article class="site-bank-card">
+          <div class="site-bank-card__head">
+            <h3>職業醫學與職業病認定 A</h3>
+            <span class="site-pill site-pill--teal">80 題</span>
+          </div>
+          <p>職業醫學與職業病認定模擬試題 A，著重職業病認定原則、暴露評估與臨床時序判斷。</p>
+          <div class="site-bank-card__meta">
+            <span class="site-pill">單選題</span>
+            <span class="site-pill">即時回饋</span>
+          </div>
+          <div class="site-bank-card__actions">
+            <a class="site-btn site-btn--primary" href="quiz.html?bank=osh-med-a">開始測驗</a>
+            <a class="site-btn site-btn--ghost" href="cases.html">看鑑定案例</a>
+          </div>
+        </article>
+
+        <article class="site-bank-card">
+          <div class="site-bank-card__head">
+            <h3>職業醫學與職業病認定 B</h3>
+            <span class="site-pill site-pill--teal">80 題</span>
+          </div>
+          <p>職業醫學與職業病認定模擬試題 B，與 A 卷互補，適合反覆練習與考前衝刺。</p>
+          <div class="site-bank-card__meta">
+            <span class="site-pill">單選題</span>
+            <span class="site-pill">即時回饋</span>
+          </div>
+          <div class="site-bank-card__actions">
+            <a class="site-btn site-btn--primary" href="quiz.html?bank=osh-med-b">開始測驗</a>
+            <a class="site-btn site-btn--ghost" href="guidelines.html">查認定指引</a>
+          </div>
+        </article>
+
+        <article class="site-bank-card">
+          <div class="site-bank-card__head">
+            <h3>職業衛生法規</h3>
+            <span class="site-pill site-pill--teal">120 題</span>
+          </div>
+          <p>職業衛生法規模擬試題，涵蓋職安衛法規與實務應用，適合搭配案例與指引一起複習。</p>
+          <div class="site-bank-card__meta">
+            <span class="site-pill">單選題</span>
+            <span class="site-pill">法規應用</span>
+          </div>
+          <div class="site-bank-card__actions">
+            <a class="site-btn site-btn--primary" href="quiz.html?bank=osh-osh-law">開始測驗</a>
+            <a class="site-btn site-btn--ghost" href="quiz.html">瀏覽題庫</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">STUDY PATH</p>
+          <h2>建議學習順序</h2>
+          <p>如果時間有限，可以先做一份測驗找到錯題，再回頭閱讀對應案例與指引，最後重新複習錯題本。</p>
+        </div>
+      </div>
+      <div class="site-steps-grid">
+        <article class="site-step">
+          <h3>先做測驗定位不足</h3>
+          <p>選擇「職業病認定指引精選」或「職醫認定 A」進行 10 題小測驗，交卷後查看逐題檢討。</p>
+        </article>
+        <article class="site-step">
+          <h3>用案例與指引補強概念</h3>
+          <p>針對答錯的概念，到案例庫搜尋相似情境，再到指引頁展開主要與次要判定基準。</p>
+        </article>
+        <article class="site-step">
+          <h3>回到錯題本反覆練習</h3>
+          <p>從錯題本開始複習，答對的題目會自動移出；考前再完成一次完整題庫測驗。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+```

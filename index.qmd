@@ -1,0 +1,204 @@
+---
+title: "職安衛/健檢學習網"
+pagetitle: "職安健檢學習網｜職業病鑑定與健檢學習與模擬測驗"
+description: "整合職業病鑑定案例、認定參考指引、職安衛法規與健檢護理班模擬試題，提供健檢醫護與職安衛人員自主學習與模擬考試。"
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--landing">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">OCCUPATIONAL HEALTH · LEARNING &amp; ASSESSMENT</span>
+          <h1>職業病鑑定、案例與<span class="site-nowrap">健檢實務 🍀 V1.0</span></h1>
+          <p class="site-lead">
+            適合健檢醫護、職業衛生護理、職安衛人員與參訓學員使用。從官方鑑定案例理解職業病綜合判定五大原則，搭配使用認定參考指引，佐以模擬試題驗證學習成果，題庫與答錯題目都只保存在你的瀏覽器中。
+            <br> prepared by 何明信 2026/12/15
+          </p>
+          <div class="site-btn-row">
+            <a class="site-btn site-btn--light" href="occupational-disease/index.html">職業病案例與學習</a>
+            <a class="site-btn site-btn--hero-ghost" href="health-checkup/index.html">健檢醫護班模擬考試</a>
+          </div>
+        </div>
+
+        <div class="site-route-panel" aria-label="建議學習路線">
+          <div class="site-route-panel__head">
+            <span>STUDY ROUTE</span>
+            <strong>三階段學習法</strong>
+          </div>
+          <ol class="site-route-list">
+            <li class="site-route-item">
+              <span class="site-route-num">01</span>
+              <div>
+                <h3>先讀案例，建立判斷與因果脈絡</h3>
+                <p>從 25 則鑑定案例中，對照職業暴露、時序性與其他致病因子。</p>
+              </div>
+            </li>
+            <li class="site-route-item">
+              <span class="site-route-num">02</span>
+              <div>
+                <h3>再查指引，掌握認定基準</h3>
+                <p>提供常用 12 項認定參考指引，快速掌握主要與次要判定基準。</p>
+              </div>
+            </li>
+            <li class="site-route-item">
+              <span class="site-route-num">03</span>
+              <div>
+                <h3>最後模擬測試，把錯題留下來再複習</h3>
+                <p>6 個題庫、495 題，含多選題與錯題，可反覆練習到熟悉。</p>
+              </div>
+            </li>
+          </ol>
+          <div class="site-route-panel__foot">
+            <span class="site-route-chip">電腦 / 手機皆可使用</span>
+            <span class="site-route-chip">純前端・離線可讀</span>
+            <span class="site-route-chip">錯題自動保存</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-hero__metrics" aria-label="網站收錄內容統計">
+        <div class="site-hero-metric">
+          <strong>495</strong>
+          <span>模擬試題</span>
+        </div>
+        <div class="site-hero-metric">
+          <strong>25</strong>
+          <span>職業病鑑定案例</span>
+        </div>
+        <div class="site-hero-metric">
+          <strong>12</strong>
+          <span>常用認定參考指引</span>
+        </div>
+        <div class="site-hero-metric">
+          <strong>6</strong>
+          <span>模擬題庫</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section" id="features">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">TWO LEARNING TRACKS</p>
+          <h2>兩大學習功能，視你的需要選擇</h2>
+          <p>職病學習著重「看懂案例、查對指引、熟悉判斷」；<br>健檢醫護班則提供法規與實務題目的考前模擬。</p>
+        </div>
+      </div>
+
+      <div class="site-feature-grid">
+        <article class="site-feature-card">
+          <div class="site-feature-card__top">
+            <span class="site-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h9a3 3 0 0 1 3 3V20H7a3 3 0 0 1-3-3z"/><path d="M16 8.5h4V17a3 3 0 0 1-3 3h-1"/><path d="M8 9h4M8 13h4"/></svg>
+            </span>
+            <span class="site-tag">職病學習</span>
+          </div>
+          <h3>從鑑定案例到認定指引的學習</h3>
+          <p>以職安署案例彙編與認定參考指引為主，將職業病診斷五大原則、專家評論建議與指引條文整理成具參考性的學習資料。</p>
+          <ul class="site-feature-card__points">
+            <li>25 則 2020–2025 年職業病鑑定案例</li>
+            <li>12 項五大類危害常用認定參考指引</li>
+            <li>4 個題庫、315 題模擬測驗</li>
+          </ul>
+          <div class="site-feature-card__foot">
+            <a class="site-btn site-btn--primary" href="occupational-disease/index.html">進入職病學習</a>
+            <a class="site-text-link" href="occupational-disease/cases.html">看案例</a>
+          </div>
+        </article>
+
+        <article class="site-feature-card site-feature-card--health">
+          <div class="site-feature-card__top">
+            <span class="site-feature-icon site-feature-icon--health" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.65 12 21 12 21z"/><path d="M9 12h2l1-2.5 1.5 4 1-1.5H16"/></svg>
+            </span>
+            <span class="site-tag">健檢醫護班模擬考試</span>
+          </div>
+          <h3>刷題與弱點複習</h3>
+          <p>針對健檢護理班、勞工健康服務、健康檢查等法規模擬試題。題型包含多選題、測驗與練習。</p>
+          <ul class="site-feature-card__points">
+            <li>115 健檢護理班 80 題（含 5 題多選）</li>
+            <li>勞工健康服務與健康檢查法規 100 題</li>
+            <li>測驗 / 練習雙模式與最佳成績紀錄</li>
+          </ul>
+          <div class="site-feature-card__foot">
+            <a class="site-btn site-btn--primary" href="health-checkup/index.html">進入健檢模考</a>
+            <a class="site-text-link" href="health-checkup/quiz.html">直接開始測驗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section site-section--soft" id="how">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">HOW IT WORKS</p>
+          <h2>用「理解 → 查證 → 演練」建立長期記憶</h2>
+          <p>每個功能頁都有簡易的操作入口；模擬測驗的作答紀錄與錯題只會儲存在你的裝置，目前不需要註冊帳號。</p>
+        </div>
+      </div>
+
+      <div class="site-steps-grid">
+        <article class="site-step">
+          <h3>讀懂真實案例</h3>
+          <p>案例標示年度、危害類型與認定結果，點開後可查看認定五大原則、職業醫學與職業衛生專家評論建議，以及對應指引摘要。</p>
+        </article>
+        <article class="site-step">
+          <h3>快速查找指引</h3>
+          <p>以關鍵字與危害類別篩選指引，展開查看主要危害器官、常見行業、暴露來源、主要與次要判定基準。</p>
+        </article>
+        <article class="site-step">
+          <h3>模擬測驗與複習</h3>
+          <p>選擇題庫、測驗或練習模式、題數與順序；交卷後逐題檢討。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section" id="sources">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">CONTENT &amp; SOURCES</p>
+          <h2>收錄內容與資料來源</h2>
+          <p>本站為餐訓學習與模擬測驗用途，題目與指引內容依官方原始資料整理；實際認定與法規適用仍應以專業醫師、主管機關公告及最新參考指引版本為準。</p>
+        </div>
+      </div>
+
+      <div class="site-source-grid">
+        <article class="site-source-card">
+          <h3>職業病鑑定案例彙編（2020–2025）</h3>
+          <p>勞動部職業安全衛生署歷年案例彙編，共 25 則案例，含職業醫學與職業衛生觀點。</p>
+        </article>
+        <article class="site-source-card">
+          <h3>職業病認定參考指引</h3>
+          <p>整理收錄常見人因性、化學性、物理性、生物性與社會心理性五大類共 12 項指引，連結職安署官網線上版本。</p>
+        </article>
+        <article class="site-source-card">
+          <h3>職安衛與職業醫學模擬試題</h3>
+          <p>職業衛生法規 120 題、職業醫學與職業病認定 A / B 各 80 題，以及既有指引題庫 35 題。</p>
+        </article>
+        <article class="site-source-card">
+          <h3>健檢醫護班模擬試題</h3>
+          <p>115 健檢護理班模擬考題 80 題，以及勞工健康服務與健康檢查等法規模擬試題 100 題。</p>
+        </article>
+      </div>
+
+      <div class="site-note" style="margin-top: 24px;">
+        <span class="site-note__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5"/><path d="M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        </span>
+        <div>
+          <h3>使用提醒</h3>
+          <p>作答紀錄與錯題本保存在目前瀏覽器的 localStorage，更換裝置或清除瀏覽器資料後不會同步；若有疑慮，請勿在公用電腦留下個人學習紀錄。作者將視環境與個人情況，持續更新。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+```

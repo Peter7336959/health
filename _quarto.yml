@@ -1,0 +1,93 @@
+# ============================================================================
+# 職安健檢學習網 — Quarto 網站設定
+# ----------------------------------------------------------------------------
+# 網站分為兩大學習功能，各自擁有獨立目錄與學習測驗頁面：
+#   1. occupational-disease/  職病學習與測驗（案例庫、指引速查、模擬測驗）
+#   2. health-checkup/        健檢醫護班模擬考試（考試總覽、模擬測驗）
+# 版面、導覽與共用樣式由本檔統一管理；各頁面的互動邏輯為純 HTML/CSS/JS。
+# ============================================================================
+project:
+  type: website
+  output-dir: _site
+  # 僅輸出新網站頁面，避免將舊版 115review.qmd 等歷史檔案一起渲染。
+  render:
+    - index.qmd
+    - occupational-disease/index.qmd
+    - occupational-disease/cases.qmd
+    - occupational-disease/guidelines.qmd
+    - occupational-disease/quiz.qmd
+    - health-checkup/index.qmd
+    - health-checkup/quiz.qmd
+  # 靜態資源（CSS、JS、題庫、圖片）需隨網站一起發佈。
+  resources:
+    - assets/
+    - occupational-disease/css/
+    - occupational-disease/js/
+    - health-checkup/css/
+    - health-checkup/js/
+
+website:
+  title: "職安/健檢學習網"
+  description: "提供健檢醫護與職安衛人員學習職業醫學、職業病鑑定案例、法規與健檢實務，並進行模擬測驗。"
+  favicon: assets/img/favicon.svg
+  navbar:
+    title: "職安/健檢學習網"
+    logo: assets/img/logo.svg
+    logo-alt: "職安健檢學習網標誌"
+    background: primary
+    pinned: true
+    left:
+      - text: "首頁"
+        href: index.qmd
+      - text: "職病學習與測驗"
+        href: occupational-disease/index.qmd
+      - text: "健檢醫護班模擬考試"
+        href: health-checkup/index.qmd
+    right:
+      - text: "資料來源"
+        href: index.qmd#sources
+  # 兩大功能的側邊欄；Quarto 會依頁面所屬目錄自動顯示對應側欄。
+  sidebar:
+    - title: "職病學習與測驗"
+      style: docked
+      background: light
+      collapse-level: 1
+      contents:
+        - text: "學習總覽"
+          href: occupational-disease/index.qmd
+        - text: "案例學習庫"
+          href: occupational-disease/cases.qmd
+        - text: "認定指引速查"
+          href: occupational-disease/guidelines.qmd
+        - text: "模擬測驗"
+          href: occupational-disease/quiz.qmd
+    - title: "健檢醫護班模擬考試"
+      style: docked
+      background: light
+      collapse-level: 1
+      contents:
+        - text: "考試總覽"
+          href: health-checkup/index.qmd
+        - text: "開始模擬考試"
+          href: health-checkup/quiz.qmd
+  page-footer:
+    left: |
+      本學習網供健檢醫護與職安衛人員自主學習使用。
+    center: |
+      內容僅供參考，職病認定與法規以主管機關及專科醫師公告為準。
+    right: |
+      prepared by Peter HO.  2026/12/15
+  search:
+    location: navbar
+    type: overlay
+
+format:
+  html:
+    theme: cosmo
+    css: assets/css/site.css
+    page-layout: full
+    toc: false
+    link-external-newwindow: true
+    include-in-header:
+      - text: |
+          <meta name="theme-color" content="#0b4f6c">

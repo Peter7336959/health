@@ -1,0 +1,142 @@
+---
+title: "健檢醫護班模擬考試"
+pagetitle: "健檢醫護班模擬考試｜職安健檢學習網"
+description: "115 健檢護理班模擬考題 80 題與勞工健康服務、健康檢查等法規模擬試題 100 題，支援多選題、測驗/練習模式與錯題本。"
+---
+
+```{=html}
+<div class="site-page">
+  <section class="site-hero site-hero--compact">
+    <div class="site-wrap">
+      <div class="site-hero__grid">
+        <div class="site-hero__copy">
+          <span class="site-hero__badge">HEALTH CHECKUP · EXAM PREPARATION</span>
+          <h1>健檢醫護班模擬考試</h1>
+          <p class="site-lead">
+            針對健檢醫護與勞工健康服務人員整理的考前練習入口，收錄 115 健檢護理班模擬考題與法規模擬試題，可用測驗模式模擬臨場節奏，也能用練習模式逐題理解。
+          </p>
+          <div class="site-btn-row">
+            <a class="site-btn site-btn--light" href="quiz.html">開始模擬測驗</a>
+            <a class="site-btn site-btn--hero-ghost" href="quiz.html?bank=hc-115">練習 115 護理班考題</a>
+          </div>
+        </div>
+        <div class="site-hero-card" aria-label="健檢模考功能特色">
+          <h2>這個功能支援什麼？</h2>
+          <ul class="site-hero-card__list">
+            <li>115 健檢護理班 80 題（含 5 題多選）。</li>
+            <li>勞工健康服務與健康檢查法規 100 題。</li>
+            <li>測驗 / 練習模式、題數與出題順序設定。</li>
+            <li>錯題本、題庫瀏覽、最佳成績與作答統計。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-hero__metrics" aria-label="題庫統計">
+        <div class="site-hero-metric">
+          <strong>180</strong>
+          <span>模擬試題</span>
+        </div>
+        <div class="site-hero-metric">
+          <strong>2</strong>
+          <span>精選題庫</span>
+        </div>
+        <div class="site-hero-metric">
+          <strong>80</strong>
+          <span>115 健檢護理班題目</span>
+        </div>
+        <div class="site-hero-metric">
+          <strong>5</strong>
+          <span>多選題</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">TWO QUESTION BANKS</p>
+          <h2>選擇你的練習題庫</h2>
+          <p>兩個題庫可分別練習，也可以進入測驗大廳自由切換；從下方卡片直接開啟時，系統會自動選好對應題庫。</p>
+        </div>
+      </div>
+
+      <div class="site-bank-grid">
+        <article class="site-bank-card">
+          <div class="site-bank-card__head">
+            <h3>115 健檢護理班模擬考題</h3>
+            <span class="site-pill site-pill--amber">80 題</span>
+          </div>
+          <p>115 年度健檢護理班模擬考題，涵蓋健檢實務與相關法規概念，其中 5 題為多選題；作答時請選出所有正確選項。</p>
+          <div class="site-bank-card__meta">
+            <span class="site-pill">5 題多選</span>
+            <span class="site-pill">即時回饋</span>
+          </div>
+          <div class="site-bank-card__actions">
+            <a class="site-btn site-btn--primary" href="quiz.html?bank=hc-115">開始測驗</a>
+            <a class="site-btn site-btn--ghost" href="quiz.html?bank=hc-115&mode=practice">練習模式</a>
+          </div>
+        </article>
+
+        <article class="site-bank-card">
+          <div class="site-bank-card__head">
+            <h3>勞工健康服務與健康檢查法規</h3>
+            <span class="site-pill site-pill--teal">100 題</span>
+          </div>
+          <p>勞工健康服務與健康檢查等法規模擬試題，涵蓋法規概念與實務應用，適合搭配健檢護理班考題一起複習。</p>
+          <div class="site-bank-card__meta">
+            <span class="site-pill">單選題</span>
+            <span class="site-pill">即時回饋</span>
+          </div>
+          <div class="site-bank-card__actions">
+            <a class="site-btn site-btn--primary" href="quiz.html?bank=hc-health-law">開始測驗</a>
+            <a class="site-btn site-btn--ghost" href="quiz.html?bank=hc-health-law&mode=practice">練習模式</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section site-section--soft">
+    <div class="site-wrap">
+      <div class="site-section-head">
+        <div>
+          <p class="site-eyebrow">EXAM MODES</p>
+          <h2>三種使用方式，依你的準備階段切換</h2>
+          <p>剛開始準備時用練習模式建立概念；接近考試時切換測驗模式練習完整作答；最後用錯題本集中補強。</p>
+        </div>
+      </div>
+
+      <div class="site-steps-grid">
+        <article class="site-step">
+          <h3>測驗模式：模擬臨場節奏</h3>
+          <p>選好題庫與題數後一次作答，交卷前不顯示答案；交卷後一次看到分數、答對答錯與逐題解析。</p>
+        </article>
+        <article class="site-step">
+          <h3>練習模式：每題立即回饋</h3>
+          <p>每題選好後按「確認答案」，立即知道是否正確並閱讀解析；適合第一次接觸該題庫時使用。</p>
+        </article>
+        <article class="site-step">
+          <h3>錯題本：集中處理弱點</h3>
+          <p>答錯的題目自動收集，重新複習時答對便會移出；可依題庫查看錯題數與最佳成績。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="site-wrap">
+      <div class="site-note">
+        <span class="site-note__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5"/><path d="M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        </span>
+        <div>
+          <h3>考前提醒</h3>
+          <p>本站題目供學習與參訓模擬使用，若與主管機關最新公告或課程講義有出入，請以最新法規與主辦單位說明為準。作答紀錄只保存在目前瀏覽器，請勿在公用電腦留下個人學習資料。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+```

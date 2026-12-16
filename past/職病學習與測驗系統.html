@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>職業病認定與案例學習測驗系統｜何明信 老師</title>
+  <meta name="description" content="專為健檢醫護與職安衛專業人員設計之職業疾病認定參考指引、2020–2025鑑定案例學習與教育訓練模擬測驗系統。" />
+  <!-- 純靜態相對路徑，支援本機雙擊開啟及 GitHub Pages 部署 -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- ================= 頁首導覽列 ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">OSH</div>
+        <div class="brand-text">
+          <h1>職業病認定與案例學習測驗系統</h1>
+          <p class="designer-credit">
+            設計者：<strong>何明信 老師</strong>
+            <span class="credit-tags">職安衛技師 ／ 成大環醫所 ／ 資深勞檢員</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 主功能分頁切換 -->
+      <nav class="main-nav" aria-label="主功能導覽">
+        <button type="button" class="nav-btn active" data-view="cases">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span>案例學習庫</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="guidelines">
+          <span class="nav-icon" aria-hidden="true">📘</span>
+          <span>認定指引速查</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="quiz">
+          <span class="nav-icon" aria-hidden="true">📝</span>
+          <span>模擬測驗</span>
+          <span id="nav-wrong-badge" class="badge-count hidden" title="待複習錯題數">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= 主內容區 ================= -->
+  <main class="container main-content">
+    <!-- 頂部學習進度與統計摘要列 -->
+    <section class="stats-strip" aria-label="學習資源統計">
+      <div class="stat-card">
+        <span class="stat-label">收錄鑑定案例</span>
+        <strong id="stat-total-cases" class="stat-value">0</strong>
+        <span class="stat-sub">2020–2025 經典正反個案</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">核心認定指引</span>
+        <strong id="stat-total-guidelines" class="stat-value">0</strong>
+        <span class="stat-sub">五大危害與目標器官基準</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">指引測驗題庫</span>
+        <strong id="stat-total-quiz" class="stat-value">0</strong>
+        <span class="stat-sub">4選1中等難度（5題一組）</span>
+      </div>
+      <div class="stat-card stat-card-warn">
+        <span class="stat-label">待複習錯題</span>
+        <strong id="stat-wrong-count" class="stat-value">0</strong>
+        <span class="stat-sub">自動紀錄於本機瀏覽器</span>
+      </div>
+    </section>
+
+    <!-- ========== 視圖一：職業病鑑定案例學習庫 ========== -->
+    <section id="view-cases" class="view-section active" aria-labelledby="heading-cases">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-cases">職業病鑑定案例學習庫</h2>
+          <p class="section-desc">
+            以勞動部職安署職業病鑑定案例為主軸，不論鑑定成立與否，皆整合「職業病診斷五大原則」、「職業醫學／職業衛生專家評論」與「對應認定參考指引」。
+          </p>
+        </div>
+        <div class="official-links-quick">
+          <a href="https://www.osha.gov.tw/48110/48363/133456/48407/lpsimplelist" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            ↗ 職安署案例彙編官網
+          </a>
+        </div>
+      </div>
+
+      <!-- 篩選與排序工具列 -->
+      <div class="toolbar" role="region" aria-label="案例篩選與排序">
+        <div class="toolbar-group search-group">
+          <label for="case-search" class="sr-only">搜尋案例關鍵字</label>
+          <input
+            type="search"
+            id="case-search"
+            class="input-control"
+            placeholder="搜尋職稱、疾病名稱、危害因子或關鍵字（如：矽肺、過勞、半月板）..."
+          />
+        </div>
+
+        <div class="toolbar-group">
+          <label for="filter-hazard" class="toolbar-label">危害類別</label>
+          <select id="filter-hazard" class="select-control">
+            <option value="ALL">全部危害類別</option>
+            <option value="人因性危害">人因性危害</option>
+            <option value="化學性危害">化學性危害</option>
+            <option value="物理性危害">物理性危害</option>
+            <option value="生物性危害">生物性危害</option>
+            <option value="社會心理性危害">社會心理性危害</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="filter-outcome" class="toolbar-label">鑑定結果</label>
+          <select id="filter-outcome" class="select-control">
+            <option value="ALL">全部結果</option>
+            <option value="成立">僅看：認定為職業病</option>
+            <option value="不成立">僅看：非屬職業病</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="sort-year" class="toolbar-label">年度排列</label>
+          <select id="sort-year" class="select-control">
+            <option value="desc">年度降序（2025 → 2020）</option>
+            <option value="asc">年度升序（2020 → 2025）</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 篩選結果計數 -->
+      <div class="results-meta">
+        <span>目前顯示 <strong id="case-visible-count">0</strong> 筆鑑定案例</span>
+        <button type="button" id="btn-reset-filters" class="btn-link hidden">重設篩選條件</button>
+      </div>
+
+      <!-- 案例卡片網格 -->
+      <div id="cases-grid" class="cards-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== 視圖二：職業病認定參考指引速查 ========== -->
+    <section id="view-guidelines" class="view-section" aria-labelledby="heading-guidelines">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-guidelines">職業病認定參考指引速查</h2>
+          <p class="section-desc">
+            彙整健檢醫護與職安衛檢定核心考點：主要危害目標器官、常見行業與暴露來源、主要判定基準、次要／輔助基準及官方 PDF 連結。
+          </p>
+        </div>
+        <div class="official-links-quick">
+          <a href="https://www.osha.gov.tw/48110/48363/133456/48395/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            ↗ 職安署認定指引官網
+          </a>
+        </div>
+      </div>
+
+      <!-- 指引類別篩選按鈕列 -->
+      <div class="chip-bar" role="group" aria-label="危害類別篩選">
+        <button type="button" class="chip-btn active" data-gcat="ALL">全部指引</button>
+        <button type="button" class="chip-btn" data-gcat="人因性危害">人因性危害</button>
+        <button type="button" class="chip-btn" data-gcat="化學性危害">化學性危害</button>
+        <button type="button" class="chip-btn" data-gcat="物理性危害">物理性危害</button>
+        <button type="button" class="chip-btn" data-gcat="生物性危害">生物性危害</button>
+        <button type="button" class="chip-btn" data-gcat="社會心理性危害">社會心理性危害</button>
+      </div>
+
+      <!-- 指引列表容器 -->
+      <div id="guidelines-list" class="guidelines-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== 視圖三：模擬測驗與錯題複習 ========== -->
+    <section id="view-quiz" class="view-section" aria-labelledby="heading-quiz">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-quiz">教育訓練模擬測驗（5 題一組）</h2>
+          <p class="section-desc">
+            題庫以「職業病認定參考指引」為主軸，採 4 選 1 中等難度單選題。作答期間可點選「顯示參考解答」，交卷後自動統計分數並將錯題收錄至複習題庫。
+          </p>
+        </div>
+      </div>
+
+      <!-- 測驗控制面板（未開始 / 選擇模式時顯示） -->
+      <div id="quiz-lobby" class="quiz-lobby">
+        <div class="quiz-mode-grid">
+          <div class="mode-card">
+            <span class="mode-tag">綜合演練</span>
+            <h3>全範圍隨機測驗（5 題）</h3>
+            <p>從五大危害認定指引與案例判定關鍵中隨機抽選 5 題，適合考前綜合實力檢核。</p>
+            <div class="mode-actions">
+              <button type="button" id="btn-start-random" class="btn btn-primary">開始綜合測驗</button>
+            </div>
+          </div>
+
+          <div class="mode-card">
+            <span class="mode-tag">弱點強化</span>
+            <h3>依危害類別出題（5 題）</h3>
+            <p>針對特定危害類別的認定基準（目標器官、暴露門檻、主次要基準）進行專項練習。</p>
+            <div class="mode-actions inline-select">
+              <select id="quiz-category-select" class="select-control" aria-label="選擇測驗危害類別">
+                <option value="人因性危害">人因性危害</option>
+                <option value="化學性危害">化學性危害</option>
+                <option value="物理性危害">物理性危害</option>
+                <option value="生物性危害">生物性危害</option>
+                <option value="社會心理性危害">社會心理性危害</option>
+              </select>
+              <button type="button" id="btn-start-category" class="btn btn-primary">開始專項測驗</button>
+            </div>
+          </div>
+
+          <div class="mode-card mode-card-review">
+            <span class="mode-tag mode-tag-warn">錯題複習</span>
+            <h3>錯題專屬複習考題（最多 5 題）</h3>
+            <p id="wrong-bank-desc">目前錯題庫共有 <strong>0</strong> 題。答錯的題目會自動保存於此，答對後可選擇移出錯題庫。</p>
+            <div class="mode-actions">
+              <button type="button" id="btn-start-wrong" class="btn btn-warn" disabled>開始錯題複習</button>
+              <button type="button" id="btn-clear-wrong" class="btn btn-outline btn-sm hidden">清空錯題庫</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗作答區（進行中顯示） -->
+      <div id="quiz-runner" class="quiz-runner hidden">
+        <div class="quiz-topbar">
+          <div class="quiz-progress-info">
+            <span id="quiz-mode-badge" class="pill pill-info">綜合測驗</span>
+            <span id="quiz-progress-text">已作答 0 / 5 題</span>
+          </div>
+          <button type="button" id="btn-quit-quiz" class="btn btn-outline btn-sm">返回測驗選單</button>
+        </div>
+
+        <div id="quiz-questions-container" class="quiz-questions-container"></div>
+
+        <div class="quiz-submit-bar">
+          <p id="quiz-submit-hint" class="submit-hint">請完成所有題目後交卷，即可查看總分並記錄錯題。</p>
+          <button type="button" id="btn-submit-quiz" class="btn btn-primary btn-lg">交卷並查看結果</button>
+        </div>
+      </div>
+
+      <!-- 測驗成績與逐題回饋區（交卷後顯示） -->
+      <div id="quiz-result" class="quiz-result hidden">
+        <div class="result-summary-card">
+          <div class="result-score-circle">
+            <span id="result-score-num">0</span>
+            <small>分</small>
+          </div>
+          <div class="result-summary-text">
+            <h3 id="result-title">測驗完成！</h3>
+            <p id="result-feedback-msg"></p>
+            <div class="result-meta-pills">
+              <span id="result-correct-pill" class="pill pill-success">答對 0 題</span>
+              <span id="result-wrong-pill" class="pill pill-danger">答錯 0 題</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="result-breakdown" class="result-breakdown"></div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-retry-same-mode" class="btn btn-primary">再測一組（5 題）</button>
+          <button type="button" id="btn-go-wrong-review" class="btn btn-warn hidden">立即複習錯題</button>
+          <button type="button" id="btn-back-lobby" class="btn btn-outline">返回測驗大廳</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 案例詳情 Modal 視窗 ================= -->
+  <div id="case-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span id="modal-case-year" class="pill pill-year">2025 年</span>
+          <span id="modal-case-hazard" class="pill pill-hazard">人因性危害</span>
+          <span id="modal-case-outcome" class="pill">認定為職業病</span>
+        </div>
+        <button type="button" id="btn-close-modal" class="modal-close" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modal-case-title" class="modal-title"></h2>
+        <p id="modal-case-occupation" class="modal-occupation"></p>
+
+        <!-- 案情摘要 -->
+        <div class="detail-block">
+          <h3>📌 案件背景與摘要</h3>
+          <p id="modal-case-summary"></p>
+        </div>
+
+        <!-- 職業病診斷五大原則 -->
+        <div class="detail-block">
+          <h3>⚖️ 職業病診斷五大原則分析</h3>
+          <div class="principles-grid">
+            <div class="principle-item">
+              <h4>1. 疾病之證據</h4>
+              <p id="modal-p-disease"></p>
+            </div>
+            <div class="principle-item">
+              <h4>2. 暴露之證據</h4>
+              <p id="modal-p-exposure"></p>
+            </div>
+            <div class="principle-item">
+              <h4>3. 罹病時序性</h4>
+              <p id="modal-p-temporality"></p>
+            </div>
+            <div class="principle-item">
+              <h4>4. 文獻一致性</h4>
+              <p id="modal-p-literature"></p>
+            </div>
+            <div class="principle-item principle-item-full">
+              <h4>5. 考量其他致病因素</h4>
+              <p id="modal-p-other"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 職業醫學與職業衛生專家評論 -->
+        <div class="detail-block expert-box">
+          <h3>🩺 職業醫學與職業衛生專家評論</h3>
+          <div class="expert-sub">
+            <h4>鑑定核心理由（為何成立／不成立）</h4>
+            <p id="modal-expert-reason"></p>
+          </div>
+          <div class="expert-sub">
+            <h4>關鍵判定要點</h4>
+            <ul id="modal-expert-points"></ul>
+          </div>
+          <div class="expert-sub">
+            <h4>給健檢醫護與職安衛人員的實務建議</h4>
+            <p id="modal-expert-advice"></p>
+          </div>
+        </div>
+
+        <!-- 對應認定參考指引摘要 -->
+        <div class="detail-block guideline-box">
+          <div class="guideline-box-head">
+            <h3>📘 對應職業病認定參考指引摘要</h3>
+            <span id="modal-guideline-title" class="guideline-ref-name"></span>
+          </div>
+          <div class="guideline-cols">
+            <div>
+              <h4>主要危害目標器官</h4>
+              <p id="modal-g-organs"></p>
+              <h4>常見行業與暴露來源</h4>
+              <p id="modal-g-exposures"></p>
+            </div>
+            <div>
+              <h4>主要判定基準</h4>
+              <ul id="modal-g-major"></ul>
+              <h4>次要／輔助判定基準</h4>
+              <ul id="modal-g-minor"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modal-case-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          📄 開啟職安署案例彙編 PDF
+        </a>
+        <a id="modal-guideline-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          📘 開啟職安署認定指引 PDF
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 頁尾 ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>職業病認定與案例學習測驗系統</strong>｜專供健檢醫護與職安衛教育訓練學習使用</p>
+        <p class="footer-credit">設計者：何明信 老師（職安衛技師 ／ 成大環醫所 ／ 資深勞檢員）</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.osha.gov.tw/48110/48363/133456/48407/lpsimplelist" target="_blank" rel="noopener noreferrer">職安署職業病鑑定案例彙編</a>
+        <span>•</span>
+        <a href="https://www.osha.gov.tw/48110/48363/133456/48395/" target="_blank" rel="noopener noreferrer">職安署職業病認定參考指引</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 資料層與應用邏輯（依序載入以確保 file:// 與 GitHub Pages 皆正常運作） -->
+  <script src="./js/data-guidelines.js"></script>
+  <script src="./js/data-cases.js"></script>
+  <script src="./js/data-quiz.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
