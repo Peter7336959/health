@@ -2,7 +2,7 @@
 
 以 [Quarto](https://quarto.org) 建置的靜態學習網站，整合職業病鑑定案例、認定參考指引、職安衛法規與健檢護理班模擬試題，供健檢醫護、職業衛生護理與職安衛人員自主學習及參訓模擬考試使用。
 
-網站輸出在 `_site/`，入口為 `_site/index.html`；所有互動功能都是瀏覽器端 HTML、CSS、JavaScript，不需要後端或帳號。
+網站輸出在 `/docs`，入口為 `index.html`；所有互動功能都是瀏覽器端 HTML、CSS、JavaScript，不需要後端或帳號。
 
 ## 兩大學習功能
 
